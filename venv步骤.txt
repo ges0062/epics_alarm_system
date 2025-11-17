@@ -1,0 +1,44 @@
+
+【CMD操作】
+步骤 1： 进入目录
+cd /d D:\20251114_MyPython_Project
+
+步骤 2：创建虚拟环境
+python -m venv venv
+-m venv 表示 “运行 Python 的 venv 模块”，最后一个 venv 是虚拟环境的文件夹名（默认用这个，不用改）
+
+步骤 3：激活虚拟环境
+键入   venv\Scripts\activate.bat
+终端开头变成：(venv) D:\20251114_MyPython_Project>成功
+
+步骤 4：导出依赖清单（协作 / 备份必备）
+键入  pip freeze > requirements.txt
+项目目录下会出现「requirements.txt」文件
+------------------------
+拿到「requirements.txt」，按以下步骤复现完全相同的环境：
+  1.对方新建一个文件夹（比如 copy_project），进入该文件夹（cd copy_project）；
+  2.创建虚拟环境：python -m venv venv（或 python3 -m venv venv）；
+  3.激活虚拟环境（按对方系统的激活命令）；
+  4.把你的「requirements.txt」放到 copy_project 目录下；
+  5.安装依赖：pip install -r requirements.txt（-r 表示 “按文件列表安装”）；
+  6.等待安装完成后，输入 pip list → 所有库版本和你的完全一致。
+----------------------------
+
+运行项目
+python manage.py
+
+=========================================
+
+【Powershell操作】
+
+步骤 1： 进入目录
+右击文件夹“打开终端”
+
+步骤 2：创建虚拟环境
+python -m venv venv
+
+步骤 3：激活虚拟环境
+输入  Set-ExecutionPolicy RemoteSigned  以管理员身份打开
+键入  .\venv\Scripts\Activate.ps1  激活虚拟环境
+
+===================
